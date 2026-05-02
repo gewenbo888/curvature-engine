@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curvature Engine Technology · A Field Guide | 曲率引擎技术 · 现场指南</title>
+
+<meta name="description" content="A technical, bilingual field guide to curvature-based propulsion — General Relativity foundations, the Alcubierre metric, exotic-matter requirements, hypothetical engine architecture, interactive spacetime simulation, and an honest survey of where physics permits, forbids, or shrugs.">
+<meta name="keywords" content="curvature engine, warp drive, Alcubierre metric, general relativity, spacetime engineering, exotic matter, FTL, faster than light, NASA Eagleworks, interstellar propulsion, 曲率引擎, 阿库别瑞度规, 时空工程">
+<meta name="author" content="Gewenbo">
+<link rel="canonical" href="https://warp.psyverse.fun/">
+<link rel="alternate" hreflang="en" href="https://warp.psyverse.fun/">
+<link rel="alternate" hreflang="zh-CN" href="https://warp.psyverse.fun/">
+<link rel="alternate" hreflang="x-default" href="https://warp.psyverse.fun/">
+<meta property="og:title" content="Curvature Engine Technology · A Field Guide">
+<meta property="og:description" content="A bilingual field guide to warp-drive physics — Einstein equations, Alcubierre metric, interactive spacetime simulation, engineering speculation, and where theory ends.">
+<meta property="og:url" content="https://warp.psyverse.fun/">
+<meta property="og:site_name" content="Psyverse">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Curvature Engine Technology · A Field Guide">
+<meta name="twitter:description" content="Warp-drive physics, honestly: GR foundations · Alcubierre metric · interactive simulation · engineering speculation. Bilingual EN/中文.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#020817">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Curvature Engine Technology · A Field Guide","description":"A technical bilingual field guide to curvature-based propulsion physics.","url":"https://warp.psyverse.fun/","inLanguage":["en","zh-CN"],"author":{"@type":"Person","name":"Gewenbo","url":"https://psyverse.fun/"},"publisher":{"@type":"Organization","name":"Psyverse","url":"https://psyverse.fun/"}}
+</script>
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23020817'/><circle cx='16' cy='16' r='6' fill='none' stroke='%2322d3ee' stroke-width='1.5'/><circle cx='16' cy='16' r='10' fill='none' stroke='%238b5cf6' stroke-width='1' stroke-dasharray='2 1'/></svg>">
+
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+
+<style>
+:root {
+  --bg: #020817;
+  --bg-2: #0a1024;
+  --bg-3: #111a35;
+  --line: #1e2647;
+  --line-2: #2a335c;
+  --fg: #e2e8f0;
+  --fg-2: #94a3b8;
+  --fg-3: #5d6c85;
+  --cyan: #22d3ee;
+  --cyan-glow: #22d3ee99;
+  --violet: #8b5cf6;
+  --violet-glow: #8b5cf688;
+  --amber: #fbbf24;
+  --rose: #f43f5e;
+  --green: #84cc16;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Space Grotesk', 'Noto Sans SC', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+.mono { font-family: 'JetBrains Mono', monospace; }
+.serif { font-family: 'Source Serif 4', serif; }
+
+/* Background */
+body::before {
+  content: ''; position: fixed; inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(34,211,238,.08), transparent 50%),
+    radial-gradient(circle at 80% 100%, rgba(139,92,246,.06), transparent 60%);
+  pointer-events: none; z-index: 0;
+}
+#starfield {
+  position: fixed; inset: 0; width: 100vw; height: 100vh;
+  pointer-events: none; z-index: 0; opacity: 0.6;
+}
+
+/* Nav */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 56px;
+  background: rgba(2,8,23,.78);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 16px;
+}
+nav .logo {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 13px;
+  display: flex; align-items: center; gap: 10px;
+  color: var(--fg);
+  text-decoration: none;
+  white-space: nowrap;
+}
+nav .logo .glyph {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid var(--cyan);
+  position: relative;
+  flex-shrink: 0;
+  display: grid; place-items: center;
+}
+nav .logo .glyph::after {
+  content: ''; width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+}
+nav .links {
+  display: flex; gap: 14px;
+  margin-left: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+nav .links a { color: var(--fg-2); text-decoration: none; transition: color .15s; }
+nav .links a:hover { color: var(--cyan); }
+nav .lang {
+  background: transparent; color: var(--fg-2);
+  border: 1px solid var(--line-2);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all .15s;
+}
+nav .lang:hover { color: var(--cyan); border-color: var(--cyan); }
+
+/* Container */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+.narrow { max-width: 780px; }
+
+/* Hero */
+.hero {
+  padding: 130px 0 80px;
+  position: relative;
+}
+#warp-bubble-bg {
+  position: absolute;
+  top: 60px; right: -100px;
+  width: 600px; height: 600px;
+  z-index: 0;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--cyan);
+  border: 1px solid var(--line-2);
+  border-radius: 100px;
+  padding: 6px 14px;
+  margin-bottom: 28px;
+  position: relative; z-index: 1;
+}
+.tag .dot {
+  width: 6px; height: 6px;
+  background: var(--cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--cyan);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .5; transform: scale(.8); }
+}
+h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(40px, 6vw, 68px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin-bottom: 28px;
+  max-width: 16ch;
+  position: relative; z-index: 1;
+}
+h1 .accent {
+  background: linear-gradient(135deg, var(--cyan) 0%, var(--violet) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.lede {
+  font-family: 'Source Serif 4', serif;
+  font-size: clamp(16px, 1.5vw, 19px);
+  color: var(--fg-2);
+  line-height: 1.6;
+  max-width: 60ch;
+  margin-bottom: 36px;
+  position: relative; z-index: 1;
+}
+
+.meta-row {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--fg-3);
+  margin-bottom: 50px;
+  position: relative; z-index: 1;
+}
+.meta-row b { color: var(--cyan); font-weight: 500; }
+
+/* Section */
+section.chap {
+  padding: 80px 0;
+  border-top: 1px solid var(--line);
+  position: relative;
+  z-index: 1;
+}
+.chap-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--cyan);
+  letter-spacing: 0.12em;
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 12px;
+}
+.chap-num::before {
+  content: ''; width: 32px; height: 1px;
+  background: var(--cyan);
+}
+.chap h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(28px, 3.5vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 22px;
+  line-height: 1.1;
+  max-width: 22ch;
+}
+.chap h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 36px 0 14px;
+  color: var(--fg);
+  letter-spacing: -0.005em;
+}
+.chap h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 28px 0 12px;
+}
+.chap p {
+  font-family: 'Source Serif 4', serif;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--fg-2);
+  margin-bottom: 18px;
+  max-width: 70ch;
+}
+.chap p strong, .chap li strong { color: var(--fg); font-weight: 600; }
+.chap p em { color: var(--fg); font-style: italic; }
+.chap ul, .chap ol {
+  font-family: 'Source Serif 4', serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--fg-2);
+  margin: 0 0 22px 22px;
+  max-width: 70ch;
+}
+.chap li { margin-bottom: 10px; }
+
+/* Glossary tooltip */
+.gloss {
+  border-bottom: 1px dashed var(--cyan);
+  cursor: help;
+  position: relative;
+  color: var(--fg);
+}
+.gloss::after {
+  content: attr(data-def);
+  position: absolute;
+  bottom: 100%; left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  background: var(--bg-3);
+  border: 1px solid var(--cyan);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-style: normal;
+  color: var(--fg);
+  width: 280px;
+  white-space: normal;
+  line-height: 1.4;
+  opacity: 0; pointer-events: none;
+  transition: opacity .15s, transform .15s;
+  z-index: 50;
+  box-shadow: 0 4px 20px rgba(0,0,0,.4);
+}
+.gloss:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-4px);
+}
+
+/* Equation block */
+.equation {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--cyan);
+  border-radius: 8px;
+  padding: 28px 24px;
+  margin: 24px 0;
+  text-align: center;
+  overflow-x: auto;
+}
+.equation .label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+  text-align: left;
+}
+.equation .desc {
+  font-family: 'Source Serif 4', serif;
+  font-size: 14px;
+  color: var(--fg-2);
+  margin-top: 16px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+/* Cards grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 28px 0;
+}
+.card {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 22px;
+  transition: all .2s;
+  position: relative;
+  overflow: hidden;
+}
+.card:hover { border-color: var(--cyan); transform: translateY(-2px); }
+.card h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 10px;
+  color: var(--fg);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.card .badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--cyan);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: block;
+}
+.card p {
+  font-family: 'Source Serif 4', serif;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--fg-2);
+  margin: 0;
+}
+.card.warn { border-left: 3px solid var(--rose); }
+.card.warn .badge { color: var(--rose); }
+.card.energy { border-left: 3px solid var(--amber); }
+.card.energy .badge { color: var(--amber); }
+
+/* Architecture diagram */
+.arch {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 28px 20px;
+  margin: 28px 0;
+  overflow-x: auto;
+}
+.arch pre {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--fg-2);
+  line-height: 1.55;
+  white-space: pre;
+}
+.arch pre .layer { color: var(--cyan); font-weight: 600; }
+.arch pre .item { color: var(--fg); }
+.arch pre .warn { color: var(--rose); }
+
+/* Simulator */
+.sim-wrap {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+  margin: 28px 0;
+}
+#sim-canvas {
+  width: 100%;
+  display: block;
+  background: #010614;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  border: 1px solid var(--line);
+}
+.sim-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.sim-control {
+  display: flex; flex-direction: column;
+}
+.sim-control label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+  display: flex; justify-content: space-between;
+}
+.sim-control label .val {
+  color: var(--fg);
+  font-weight: 600;
+}
+.sim-control input[type=range] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line-2);
+  outline: none;
+  cursor: pointer;
+}
+.sim-control input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan-glow);
+  cursor: pointer;
+}
+.sim-control input[type=range]::-moz-range-thumb {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan-glow);
+  cursor: pointer;
+  border: 0;
+}
+
+/* Comparison table */
+.tbl-wrap { overflow-x: auto; margin: 28px 0; }
+table.cmp {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-family: 'Space Grotesk', sans-serif;
+}
+table.cmp th, table.cmp td {
+  text-align: left;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  line-height: 1.5;
+}
+table.cmp th {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  border-bottom: 1px solid var(--cyan);
+  background: var(--bg-2);
+}
+table.cmp td:first-child {
+  font-weight: 600;
+  color: var(--fg);
+  white-space: nowrap;
+}
+table.cmp td { color: var(--fg-2); }
+table.cmp td.hi { color: var(--cyan); font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+
+/* Timeline */
+.timeline {
+  margin: 28px 0;
+  position: relative;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 80px; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--line), var(--cyan), var(--violet), var(--line));
+}
+.tl-item {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 32px;
+  align-items: start;
+  padding: 18px 0;
+  position: relative;
+}
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: 78px; top: 24px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan-glow);
+}
+.tl-year {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--cyan);
+  font-weight: 600;
+  text-align: right;
+  padding-top: 16px;
+}
+.tl-content h5 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: var(--fg);
+}
+.tl-content p {
+  font-family: 'Source Serif 4', serif;
+  font-size: 14px;
+  color: var(--fg-2);
+  line-height: 1.55;
+  max-width: 60ch;
+  margin: 0;
+}
+
+/* FAQ */
+.faq-item {
+  border-top: 1px solid var(--line);
+  padding: 18px 0;
+}
+.faq-q {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--fg);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  list-style: none;
+  user-select: none;
+}
+.faq-q::-webkit-details-marker { display: none; }
+.faq-q::after {
+  content: '+';
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 22px;
+  color: var(--cyan);
+  transition: transform .2s;
+  flex-shrink: 0;
+}
+details[open] .faq-q::after { transform: rotate(45deg); }
+.faq-a {
+  margin-top: 12px;
+  font-family: 'Source Serif 4', serif;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--fg-2);
+  max-width: 70ch;
+}
+
+/* Disclaimer / Speculative tag */
+.spec-tag {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  letter-spacing: 0.08em;
+  margin-left: 6px;
+  vertical-align: middle;
+  text-transform: uppercase;
+}
+.spec-tag.t { background: rgba(34,211,238,.12); color: var(--cyan); }
+.spec-tag.e { background: rgba(132,204,22,.12); color: var(--green); }
+.spec-tag.s { background: rgba(139,92,246,.12); color: var(--violet); }
+.spec-tag.x { background: rgba(244,63,94,.15); color: var(--rose); }
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 60px 0 80px;
+  margin-top: 60px;
+  position: relative;
+  z-index: 1;
+}
+.foot-bottom {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--fg-3);
+  font-family: 'JetBrains Mono', monospace;
+}
+.foot-bottom a { color: var(--cyan); text-decoration: none; }
+
+/* Bilingual */
+.zh { display: none; }
+body.zh-mode .en { display: none; }
+body.zh-mode .zh { display: revert; }
+body.zh-mode { font-family: 'Noto Sans SC', 'Space Grotesk', sans-serif; }
+body.zh-mode h1, body.zh-mode .chap h2, body.zh-mode .chap h3,
+body.zh-mode .lede, body.zh-mode .chap p, body.zh-mode .chap ul,
+body.zh-mode .chap ol, body.zh-mode .card p, body.zh-mode .tl-content h5,
+body.zh-mode .tl-content p, body.zh-mode .faq-q, body.zh-mode .faq-a,
+body.zh-mode .equation .desc {
+  font-family: 'Noto Sans SC', 'Source Serif 4', serif;
+}
+body.zh-mode nav, body.zh-mode .mono, body.zh-mode .meta-row,
+body.zh-mode .chap-num, body.zh-mode .chap h4, body.zh-mode .arch pre,
+body.zh-mode .tag, body.zh-mode .equation .label, body.zh-mode .card .badge,
+body.zh-mode table.cmp th, body.zh-mode .sim-control label,
+body.zh-mode .tl-year, body.zh-mode .foot-bottom, body.zh-mode .spec-tag {
+  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+}
+
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s, transform .6s; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav .links { display: none; }
+  .timeline::before { left: 8px; }
+  .tl-item { grid-template-columns: 60px 1fr; gap: 16px; }
+  .tl-item::before { left: 6px; }
+  .tl-year { text-align: left; padding-top: 0; font-size: 11px; }
+  #warp-bubble-bg { width: 360px; height: 360px; right: -120px; top: 80px; opacity: 0.3; }
+  .hero { padding: 100px 0 50px; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+
+<nav>
+  <a class="logo" href="#"><span class="glyph"></span> <span class="en">CURVATURE ENGINE</span><span class="zh">曲率引擎</span></a>
+  <div class="links">
+    <a href="#theory"><span class="en">Theory</span><span class="zh">理论</span></a>
+    <a href="#equations"><span class="en">Equations</span><span class="zh">方程</span></a>
+    <a href="#engineering"><span class="en">Engineering</span><span class="zh">工程</span></a>
+    <a href="#sim"><span class="en">Simulator</span><span class="zh">模拟器</span></a>
+    <a href="#applications"><span class="en">Applications</span><span class="zh">应用</span></a>
+    <a href="#timeline"><span class="en">Timeline</span><span class="zh">时间轴</span></a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <button class="lang" onclick="document.body.classList.toggle('zh-mode')">EN / 中文</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="warp-bubble-bg"></canvas>
+  <div class="container">
+    <div class="tag"><span class="dot"></span> <span class="en">Theoretical · Speculative · Grounded in Physics</span><span class="zh">理论 · 推测 · 立足物理学</span></div>
+    <h1>
+      <span class="en">Curvature engines &amp; the <span class="accent">geometry of motion.</span></span>
+      <span class="zh">曲率引擎与<span class="accent">运动的几何学</span>。</span>
+    </h1>
+    <p class="lede">
+      <span class="en">A bilingual field guide to curvature-based propulsion: General Relativity foundations, the Alcubierre warp metric, exotic-matter requirements, hypothetical engine architecture, an interactive spacetime simulation — and an honest survey of where physics permits, forbids, or shrugs. <strong>Speculative theory, not engineering plan.</strong></span>
+      <span class="zh">一份关于曲率推进的双语技术指南：广义相对论基础、阿库别瑞翘曲度规、奇异物质需求、假想发动机架构、交互式时空模拟——以及对物理学允许、禁止或保持沉默之处的诚实综述。<strong>仅为推测性理论，非工程方案。</strong></span>
+    </p>
+    <div class="meta-row">
+      <span><span class="en">Compiled</span><span class="zh">编纂于</span> <b>April 2026</b></span>
+      <span><span class="en">~25 min read</span><span class="zh">约 25 分钟阅读</span></span>
+      <span><span class="en">Sections</span><span class="zh">章节</span> <b>11</b></span>
+      <span><span class="en">Equations</span><span class="zh">方程</span> <b>7</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- 1 · THEORY -->
+<section class="chap reveal" id="theory">
+  <div class="container narrow">
+    <div class="chap-num">01 · THEORY &amp; PHYSICS</div>
+    <h2><span class="en">From Newton's apple to Einstein's geometry</span><span class="zh">从牛顿的苹果到爱因斯坦的几何</span></h2>
+    <p>
+      <span class="en">For 230 years after Newton, gravity was a <em>force</em> reaching across empty space. Einstein replaced this with something stranger: gravity is the <em>shape of spacetime itself</em>. Mass and energy curve the four-dimensional manifold we inhabit, and matter follows the curvature.</span>
+      <span class="zh">在牛顿之后的 230 年里，引力被视为一种穿越虚空的「力」。爱因斯坦以更奇异的概念取而代之：引力即<em>时空本身的形状</em>。质量与能量弯曲我们所居住的四维流形，物质沿曲率运动。</span>
+    </p>
+    <p>
+      <span class="en">A <span class="gloss" data-def="A geodesic is the straightest possible path through curved spacetime — what an object follows when no non-gravitational forces act on it.">geodesic</span> in flat space is a straight line. In curved space, it bends — orbits, falling apples, light bending around the Sun. The Earth doesn't pull the Moon; spacetime around the Earth is shaped such that the Moon's straightest possible path happens to loop.</span>
+      <span class="zh">在平直空间中，<span class="gloss" data-def="测地线是弯曲时空中可能的最直路径——当无非引力作用时物体所遵循的轨迹。">测地线</span>是直线。在弯曲空间中，它会弯曲——行星轨道、下落的苹果、光线绕过太阳。地球不「拉」月球；地球周围的时空被塑造成这样的形状，以至于月球的最直路径恰好成为环绕。</span>
+    </p>
+
+    <h3><span class="en">From describing curvature to engineering it</span><span class="zh">从描述曲率到工程化曲率</span></h3>
+    <p>
+      <span class="en">If matter <em>responds</em> to curvature, then a sufficiently exotic distribution of matter and energy might <em>create</em> curvature on demand. A <strong>curvature engine</strong> is the speculative class of devices that would do exactly this: shape spacetime locally so that the geometry itself does the work of moving you.</span>
+      <span class="zh">如果物质<em>响应</em>曲率，那么足够奇异的物质与能量分布或许能<em>按需制造</em>曲率。<strong>曲率引擎</strong>就是这样一类推测性装置：在局部塑造时空，让几何本身完成把你「移动」的工作。</span>
+    </p>
+    <p>
+      <span class="en">Inside such a region you would not feel acceleration — there is no force on you, only the geometry around you sliding. The arrangement that makes this most explicit is the <span class="gloss" data-def="A 1994 metric solution by Miguel Alcubierre that contracts space ahead of a 'warp bubble' and expands it behind, allowing the bubble to traverse arbitrary distances faster than light from the perspective of a distant observer — without locally exceeding c.">Alcubierre warp metric</span>.</span>
+      <span class="zh">在这样的区域内你不会感受到加速度——身上没有力的作用，只是周围的几何在滑动。最清晰呈现这一点的方案是<span class="gloss" data-def="1994 年由米格尔·阿库别瑞提出的度规解：在「翘曲泡」前方收缩空间、后方膨胀空间，使该泡相对远处观察者可任意快速地穿越距离——同时局部速度不超过光速。">阿库别瑞翘曲度规</span>。</span>
+    </p>
+  </div>
+</section>
+
+<!-- 2 · EQUATIONS -->
+<section class="chap reveal" id="equations">
+  <div class="container narrow">
+    <div class="chap-num">02 · KEY EQUATIONS</div>
+    <h2><span class="en">The mathematics, made legible</span><span class="zh">让数学变得可读</span></h2>
+    <p>
+      <span class="en">Three equations carry most of the weight. They are not difficult to <em>recognize</em>, only difficult to <em>solve</em> for non-trivial cases. Below: each equation, what it says in plain language, and the physical assumption it pins down.</span>
+      <span class="zh">三个方程承担了大部分工作。它们并不难<em>识别</em>，只是在非平凡情形下很难<em>求解</em>。下面：每个方程的浅语解读，以及它所确立的物理假设。</span>
+    </p>
+
+    <div class="equation">
+      <div class="label">EQ 1 · Einstein Field Equations <span class="spec-tag t">Established</span></div>
+      $$ G_{\mu\nu} + \Lambda\, g_{\mu\nu} = \frac{8\pi G}{c^4}\, T_{\mu\nu} $$
+      <div class="desc">
+        <span class="en">The geometry of spacetime ($G_{\mu\nu}$, the Einstein tensor) on the left equals the distribution of matter and energy ($T_{\mu\nu}$, the stress-energy tensor) on the right. The cosmological constant $\Lambda$ accounts for dark energy. <em>Mass-energy tells spacetime how to curve; spacetime tells matter how to move.</em></span>
+        <span class="zh">左侧时空几何（$G_{\mu\nu}$，爱因斯坦张量）等于右侧物质与能量分布（$T_{\mu\nu}$，能动张量）。宇宙学常数 $\Lambda$ 描述暗能量贡献。<em>物质-能量告诉时空如何弯曲；时空告诉物质如何运动。</em></span>
+      </div>
+    </div>
+
+    <div class="equation">
+      <div class="label">EQ 2 · Alcubierre Warp Metric <span class="spec-tag s">Speculative</span></div>
+      $$ ds^2 = -c^2\, dt^2 + \left[ dx - v_s(t)\, f(r_s)\, dt \right]^2 + dy^2 + dz^2 $$
+      <div class="desc">
+        <span class="en">Alcubierre's 1994 solution. $v_s(t)$ is the bubble's velocity (no upper limit), $f(r_s)$ is the "shape function" defining the bubble wall — typically a top-hat profile that contracts space ahead and expands it behind. Inside the bubble, observers are in flat space and locally never exceed $c$; the bubble itself can effectively move arbitrarily fast.</span>
+        <span class="zh">阿库别瑞 1994 年的解。$v_s(t)$ 是翘曲泡的速度（无上限），$f(r_s)$ 是定义泡壁的「形状函数」——通常采用前方压缩、后方膨胀的「礼帽」剖面。泡内观察者处于平坦空间，局部速度永不超过 $c$；翘曲泡本身可有效地以任意速度运动。</span>
+      </div>
+    </div>
+
+    <div class="equation">
+      <div class="label">EQ 3 · Negative Energy Density Requirement <span class="spec-tag x">Forbidden by classical physics</span></div>
+      $$ T_{tt} = -\frac{c^4}{8\pi G} \cdot \frac{v_s^2(t)\, \rho^2}{4 r_s^2 c^2} \left( \frac{df}{dr_s} \right)^2 $$
+      <div class="desc">
+        <span class="en">Plugging the Alcubierre metric into Einstein's equations yields a stress-energy tensor whose energy density is <strong>negative</strong>. Classical matter cannot supply this. Only quantum effects (Casimir effect, squeezed vacuum) produce small amounts — and we don't yet know if the macroscopic version is permitted by quantum field theory at all.</span>
+        <span class="zh">将阿库别瑞度规代入爱因斯坦方程，得到能量密度为<strong>负</strong>的能动张量。经典物质无法提供。仅量子效应（卡西米尔效应、压缩真空）能产生少量——我们尚不清楚量子场论是否允许其宏观版本。</span>
+      </div>
+    </div>
+
+    <div class="equation">
+      <div class="label">EQ 4 · Original Energy Estimate (Alcubierre 1994) <span class="spec-tag x">Probably impossible</span></div>
+      $$ E \sim -10^{64}\, \text{kg} \cdot c^2 $$
+      <div class="desc">
+        <span class="en">Alcubierre's first estimate: a Jupiter-radius warp bubble would require <strong>negative energy equivalent to several hundred Milky Way masses</strong>. Catastrophically infeasible. This is the figure that originally consigned the idea to thought-experiment status.</span>
+        <span class="zh">阿库别瑞最初估计：一个木星半径的翘曲泡需要<strong>相当于数百个银河系质量的负能量</strong>。绝对不可行。正是这一数字最初将该构想限定为思想实验。</span>
+      </div>
+    </div>
+
+    <div class="equation">
+      <div class="label">EQ 5 · Van Den Broeck Optimization (1999) <span class="spec-tag s">Speculative reduction</span></div>
+      $$ E_{\text{VdB}} \sim -10^{30}\, \text{kg} \cdot c^2 \quad \to \quad E_{\text{thin shell}} \sim -10^{3}\, \text{kg} \cdot c^2 $$
+      <div class="desc">
+        <span class="en">Chris Van Den Broeck showed that nesting a small interior bubble inside a thin "topological neck" reduces the negative-energy budget by ~30 orders of magnitude. White (NASA Eagleworks, 2011) further proposed thin-shell wall geometry, bringing the requirement to a few hundred kg of <em>negative</em> energy — still impossible with known physics, but arguably no longer cosmically absurd.</span>
+        <span class="zh">克里斯·范登布鲁克证明：将小内泡嵌套在细「拓扑颈」中可将负能量预算降低约 30 个数量级。White（NASA Eagleworks, 2011）进一步提出薄壁几何，将需求压缩到数百千克<em>负</em>能量——以已知物理仍不可能，但至少不再宇宙级荒谬。</span>
+      </div>
+    </div>
+
+    <div class="equation">
+      <div class="label">EQ 6 · Quantum Inequality (Ford-Roman bound) <span class="spec-tag t">Constraint</span></div>
+      $$ \int_{-\infty}^{\infty} \frac{\langle T_{tt} \rangle}{t^2 + t_0^2}\, dt \;\geq\; -\frac{C}{t_0^4} $$
+      <div class="desc">
+        <span class="en">Quantum field theory permits negative energy density only over <em>brief</em> timescales and small regions. Ford-Roman inequalities cap how much negative energy can persist where, and for how long. These bounds are tight enough that maintaining a stable warp bubble may violate them by many orders of magnitude.</span>
+        <span class="zh">量子场论仅允许在<em>短</em>时间尺度与小区域内出现负能量密度。Ford-Roman 不等式限定了负能量在何处、能持续多久。该限界严苛到维持稳定翘曲泡可能违反之达数个数量级。</span>
+      </div>
+    </div>
+
+    <div class="equation">
+      <div class="label">EQ 7 · Causality / Closed Timelike Curves <span class="spec-tag x">Most damning objection</span></div>
+      $$ \Delta t_{\text{Earth}} - \Delta t_{\text{ship}} < 0 \;\;\Rightarrow\;\; \text{CTCs possible} $$
+      <div class="desc">
+        <span class="en">Two warp ships moving in opposite directions, used together, can be arranged so a signal arrives <em>before</em> it was sent. Closed timelike curves break causality. Unless the universe enforces a "chronology protection conjecture" (Hawking 1992), this alone may be the deepest reason warp drives are forbidden.</span>
+        <span class="zh">两艘相对运动的翘曲飞船协同使用，可使信号<em>在发出之前</em>抵达。封闭类时曲线破坏因果律。除非宇宙强制执行「时序保护猜想」（霍金 1992），仅此一项就可能是翘曲推进被禁止的最深层原因。</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · ENGINEERING -->
+<section class="chap reveal" id="engineering">
+  <div class="container">
+    <div class="chap-num">03 · ENGINEERING DESIGN <span class="spec-tag s">Speculative</span></div>
+    <h2><span class="en">If you had to draw it on a napkin</span><span class="zh">如果非要在餐巾纸上画出来</span></h2>
+    <p>
+      <span class="en">Nobody has built a curvature engine; nobody knows the components for sure. But if you take the Alcubierre metric seriously and ask "what hardware would generate that stress-energy distribution?", a recurring shape emerges: an inner cabin, a thin energy shell, a field generator, and a control loop.</span>
+      <span class="zh">没人造过曲率引擎；没人确切知道其部件。但如果认真对待阿库别瑞度规，并追问「什么硬件能产生那样的能动分布？」，一个反复出现的轮廓便会浮现：内舱、薄能量壳、场发生器、控制回路。</span>
+    </p>
+
+    <div class="arch">
+<pre><span class="layer">┌── HYPOTHETICAL CURVATURE ENGINE ARCHITECTURE ─────────────────┐</span>
+              ╔═════════════════════════════╗
+              ║        <span class="item">INNER CABIN</span>          ║   <span class="warn">flat spacetime · 1g</span>
+              ║   (passengers · cargo)      ║
+              ╚═════════════════════════════╝
+                          │
+              ┌───────────┴───────────┐
+              │   <span class="item">FIELD MODULATION</span>      │   feedback loop
+              │   <span class="item">CONTROL SYSTEM</span>         │   (PID-like at Planck scale?)
+              └───────────┬───────────┘
+                          │
+       ╔══════════════════╪══════════════════╗
+       ║                  │                  ║
+       ║    <span class="item">EXOTIC-MATTER ENERGY SHELL</span>          ║   <span class="warn">negative T_tt</span>
+       ║   (the "warp bubble wall" — thin)   ║
+       ║                  │                  ║
+       ╚══════════════════╪══════════════════╝
+                          │
+              ┌───────────┴───────────┐
+              │   <span class="item">FIELD GENERATOR</span>        │
+              │  Casimir cavities ·   │   <span class="warn">scale-up unsolved</span>
+              │  squeezed vacuum ·    │
+              │  ZPF-extraction (?)   │
+              └───────────┬───────────┘
+                          │
+              ┌───────────┴───────────┐
+              │   <span class="item">PRIMARY ENERGY SOURCE</span>  │   antimatter? fusion?
+              │   ~10⁻³ to 10³ kg     │   total mass-energy at the
+              │   (Van Den Broeck     │   negative-energy threshold
+              │    optimized)         │
+              └───────────────────────┘
+
+  Asymmetric front/back field → contracts space ahead, expands space behind
+  Cabin rides geometry; feels no acceleration; locally never exceeds c
+<span class="layer">└──────────────────────────────────────────────────────────────┘</span></pre>
+    </div>
+
+    <h3><span class="en">Five subsystems · five unsolved problems</span><span class="zh">五个子系统 · 五个未解难题</span></h3>
+    <div class="grid">
+      <div class="card energy">
+        <span class="badge"><span class="en">Subsystem 1 · Energy</span><span class="zh">子系统 1 · 能源</span></span>
+        <h4><span class="en">Primary Power</span><span class="zh">主动力源</span></h4>
+        <p><span class="en">Antimatter (1g ≈ 43 kT TNT) or controlled fusion both fall many orders short of the negative-energy budget. Even Van Den Broeck-optimized hundreds of kg of <em>negative</em> mass-energy remains physically unobtainable.</span><span class="zh">反物质（1g ≈ 43 kT TNT）或可控核聚变均较负能量预算低多个数量级。即便范登布鲁克优化后的数百千克<em>负</em>质能仍物理上不可获得。</span></p>
+      </div>
+      <div class="card">
+        <span class="badge"><span class="en">Subsystem 2 · Field Generator</span><span class="zh">子系统 2 · 场发生器</span></span>
+        <h4><span class="en">Negative-Energy Source</span><span class="zh">负能量源</span></h4>
+        <p><span class="en">Casimir cavities produce ~10⁻¹⁵ J of negative energy. Squeezed vacuum states extend this slightly. No known mechanism produces macroscopic, sustained, geometrically-shaped negative T<sub>tt</sub>.</span><span class="zh">卡西米尔腔可产生约 10⁻¹⁵ J 负能量。压缩真空态略可延伸。无任何已知机制能产生宏观、持续、具有几何形状的负 T<sub>tt</sub>。</span></p>
+      </div>
+      <div class="card">
+        <span class="badge"><span class="en">Subsystem 3 · Bubble Wall</span><span class="zh">子系统 3 · 泡壁</span></span>
+        <h4><span class="en">Spacetime Modulation</span><span class="zh">时空调制</span></h4>
+        <p><span class="en">Thin-shell geometry à la White/NASA Eagleworks. Requires the negative-energy region to be exquisitely shaped — toroidal, asymmetric, dynamically maintained as the bubble accelerates.</span><span class="zh">类似 White/NASA Eagleworks 的薄壳几何。要求负能量区域具备极精细的形状——环面、非对称、随翘曲泡加速而动态维持。</span></p>
+      </div>
+      <div class="card">
+        <span class="badge"><span class="en">Subsystem 4 · Materials</span><span class="zh">子系统 4 · 材料</span></span>
+        <h4><span class="en">Containment</span><span class="zh">约束容器</span></h4>
+        <p><span class="en">No known material can withstand the field gradients at the bubble wall. Curvature there is locally enormous. Whether <em>ordinary</em> matter can even exist at the wall is uncertain.</span><span class="zh">无任何已知材料能承受泡壁处的场梯度。该处局部曲率巨大。<em>普通</em>物质能否在泡壁存在亦未知。</span></p>
+      </div>
+      <div class="card warn">
+        <span class="badge"><span class="en">Subsystem 5 · Control</span><span class="zh">子系统 5 · 控制</span></span>
+        <h4><span class="en">Feedback at the Planck Scale</span><span class="zh">普朗克尺度反馈</span></h4>
+        <p><span class="en">Maintaining a stable bubble against quantum fluctuations + Hawking-style radiation in the wall = a control problem on physics' shortest scales. The cabin's communication with the outside is itself unclear.</span><span class="zh">在量子涨落 + 类霍金壁辐射下维持泡稳定 = 物理学最短尺度上的控制问题。内舱与外界的通信本身亦不明确。</span></p>
+      </div>
+      <div class="card warn">
+        <span class="badge"><span class="en">Bonus · Stop &amp; Steer</span><span class="zh">附加 · 停车与转向</span></span>
+        <h4><span class="en">Two Open Problems</span><span class="zh">两个未解问题</span></h4>
+        <p><span class="en">A 1999 paper noted the cabin in a stable warp bubble cannot signal the outside — meaning it can't <em>turn off</em> the bubble. Steering modifies the wall asymmetry, which is currently uncomputable.</span><span class="zh">1999 年一篇论文指出：处于稳定翘曲泡内的舱体无法向外部传递信号——意味着它无法<em>关闭</em>翘曲泡。转向需修改泡壁非对称性，目前不可计算。</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · SIMULATION -->
+<section class="chap reveal" id="sim">
+  <div class="container narrow">
+    <div class="chap-num">04 · INTERACTIVE SIMULATION</div>
+    <h2><span class="en">Spacetime grid + warp bubble · live</span><span class="zh">时空网格 + 翘曲泡 · 实时</span></h2>
+    <p>
+      <span class="en">A cartoon, not a calculation. The grid below is what spacetime "looks like" near a moving warp bubble: the contraction in front, the expansion behind, the flat interior. Drag the sliders to change bubble velocity, energy intensity, and wall sharpness.</span>
+      <span class="zh">这是漫画，不是计算。下方网格演示运动中翘曲泡附近时空的「样子」：前方收缩、后方膨胀、内部平坦。拖动滑块以改变翘曲泡速度、能量强度与泡壁锐度。</span>
+    </p>
+
+    <div class="sim-wrap">
+      <canvas id="sim-canvas" width="900" height="380"></canvas>
+      <div class="sim-controls">
+        <div class="sim-control">
+          <label><span><span class="en">Velocity (×c)</span><span class="zh">速度（×c）</span></span><span class="val" id="v-val">2.0</span></label>
+          <input type="range" id="v-slider" min="0" max="10" step="0.1" value="2.0">
+        </div>
+        <div class="sim-control">
+          <label><span><span class="en">Energy intensity</span><span class="zh">能量强度</span></span><span class="val" id="e-val">1.5</span></label>
+          <input type="range" id="e-slider" min="0.2" max="3" step="0.1" value="1.5">
+        </div>
+        <div class="sim-control">
+          <label><span><span class="en">Wall sharpness</span><span class="zh">泡壁锐度</span></span><span class="val" id="s-val">8.0</span></label>
+          <input type="range" id="s-slider" min="2" max="20" step="0.5" value="8.0">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · APPLICATIONS -->
+<section class="chap reveal" id="applications">
+  <div class="container narrow">
+    <div class="chap-num">05 · APPLICATIONS</div>
+    <h2><span class="en">If it worked, what changes?</span><span class="zh">若它真的可行，什么会改变？</span></h2>
+    <p>
+      <span class="en">Every long-range space mission today is a tradeoff between fuel mass, transit time, and crew survival. A working curvature engine doesn't just optimize the tradeoff — it eliminates it. Below: the use cases that become feasible (or trivial) at warp speed.</span>
+      <span class="zh">如今每一项远距空间任务都在燃料质量、航行时间与机组生存之间权衡。可行的曲率引擎不仅优化权衡——而是消除权衡。下面是在翘曲速度下变得可行（或微不足道）的应用场景。</span>
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <span class="badge"><span class="en">Application · Interstellar</span><span class="zh">应用 · 恒星际</span></span>
+        <h4><span class="en">Proxima Centauri in Days</span><span class="zh">数日内抵达比邻星</span></h4>
+        <p><span class="en">4.24 light-years at 100c = ~15 days. Round-trip with humans aboard becomes feasible. The Daedalus / Breakthrough Starshot generation-ship problem dissolves.</span><span class="zh">4.24 光年以 100c 速度 = 约 15 天。载人往返成为可能。Daedalus / Breakthrough Starshot 一代飞船问题不复存在。</span></p>
+      </div>
+      <div class="card">
+        <span class="badge"><span class="en">Application · Solar System</span><span class="zh">应用 · 太阳系内</span></span>
+        <h4><span class="en">Neptune in 10 Hours</span><span class="zh">10 小时抵达海王星</span></h4>
+        <p><span class="en">Even at modest 0.1c, Pluto becomes a long weekend. Sample-return missions and crewed outer-planet science transform from generational projects to PhD theses.</span><span class="zh">即便仅 0.1c，到冥王星也只是一个长周末。样本返回任务与载人外行星科学从代际工程降为博士课题。</span></p>
+      </div>
+      <div class="card">
+        <span class="badge"><span class="en">Application · Telescopes</span><span class="zh">应用 · 望远镜</span></span>
+        <h4><span class="en">Solar-Lensing Telescope</span><span class="zh">太阳引力透镜望远镜</span></h4>
+        <p><span class="en">The Sun's gravitational focal point at 550 AU becomes accessible. A telescope placed there sees exoplanet surfaces directly. Currently a thousand-year mission becomes routine.</span><span class="zh">位于 550 AU 的太阳引力焦点变得可达。置于该处的望远镜可直接成像系外行星表面。当下需上千年的任务变为常规。</span></p>
+      </div>
+      <div class="card">
+        <span class="badge"><span class="en">Application · Civilization</span><span class="zh">应用 · 文明</span></span>
+        <h4><span class="en">Multi-Star Civilization</span><span class="zh">多恒星文明</span></h4>
+        <p><span class="en">Settlement of Alpha Centauri, Tau Ceti, Trappist-1 becomes a logistics question rather than a generational gamble. Ironically: the existential-risk argument for spreading life across stars suddenly has an answer.</span><span class="zh">定居半人马座 α、鲸鱼座 τ、Trappist-1 变为后勤问题，不再是代际豪赌。讽刺的是：「将生命扩散至群星以对冲存在风险」的论证忽然有了答案。</span></p>
+      </div>
+      <div class="card warn">
+        <span class="badge"><span class="en">Application · Military</span><span class="zh">应用 · 军事</span></span>
+        <h4><span class="en">Strategic Implications</span><span class="zh">战略含义</span></h4>
+        <p><span class="en">Any platform capable of FTL transit is also a kinetic-impact weapon at relativistic energies. Treaty frameworks for outer-space weapons (1967 Outer Space Treaty) were never written for this regime.</span><span class="zh">任何能进行 FTL 航行的平台同时也是相对论能量级动能武器。外空武器的条约框架（1967 年《外空条约》）从未为此情境而写。</span></p>
+      </div>
+      <div class="card warn">
+        <span class="badge"><span class="en">Application · Time</span><span class="zh">应用 · 时间</span></span>
+        <h4><span class="en">Communication With the Past</span><span class="zh">与过去通信</span></h4>
+        <p><span class="en">If FTL is possible, then by special relativity FTL signaling enables backwards-in-time signaling. The application becomes: temporal paradoxes. The application becomes: maybe the universe forbids this for good reason.</span><span class="zh">若 FTL 可行，则按狭义相对论，FTL 信号传递可实现逆时通信。应用即：时间悖论。应用即：宇宙或许有充分理由禁止这一切。</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · COMPARISON -->
+<section class="chap reveal" id="comparison">
+  <div class="container">
+    <div class="chap-num">06 · COMPARISON</div>
+    <h2><span class="en">Versus everything else</span><span class="zh">与其它推进方式对比</span></h2>
+    <p>
+      <span class="en">Curvature propulsion isn't on a continuum with rockets. It's a different category. The table below is intentionally cross-class: fundamental ratios that show why even a hypothetical 1%-efficient curvature engine annihilates conventional propulsion as an engineering problem.</span>
+      <span class="zh">曲率推进与火箭并非连续光谱。它是不同类别。下表刻意跨类比较：基本比值显示，即便效率仅 1% 的假想曲率引擎，也会将常规推进作为工程问题彻底湮灭。</span>
+    </p>
+
+    <div class="tbl-wrap">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th><span class="en">Metric</span><span class="zh">指标</span></th>
+            <th><span class="en">Chemical Rocket</span><span class="zh">化学火箭</span></th>
+            <th><span class="en">Ion Thruster</span><span class="zh">离子推进</span></th>
+            <th><span class="en">Nuclear Fusion</span><span class="zh">核聚变推进</span></th>
+            <th><span class="en">Curvature Engine</span><span class="zh">曲率引擎</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="en">Specific impulse</span><span class="zh">比冲</span></td>
+            <td>~450 s</td>
+            <td>~3,000 s</td>
+            <td>~100,000 s</td>
+            <td class="hi">N/A (no propellant)</td>
+          </tr>
+          <tr>
+            <td><span class="en">Top speed achievable</span><span class="zh">可达速度</span></td>
+            <td>~0.0001c</td>
+            <td>~0.001c</td>
+            <td>~0.1c (theoretical)</td>
+            <td class="hi">arbitrary &gt; c</td>
+          </tr>
+          <tr>
+            <td><span class="en">Earth → Proxima Centauri</span><span class="zh">地球 → 比邻星</span></td>
+            <td>~80,000 years</td>
+            <td>~20,000 years</td>
+            <td>~50–100 years</td>
+            <td class="hi">days–weeks</td>
+          </tr>
+          <tr>
+            <td><span class="en">Energy source</span><span class="zh">能源</span></td>
+            <td>LOX/RP-1, LH2</td>
+            <td>Solar/nuclear electric</td>
+            <td>D-T or D-³He fusion</td>
+            <td class="hi">Negative energy density</td>
+          </tr>
+          <tr>
+            <td><span class="en">Crew g-load</span><span class="zh">机组过载</span></td>
+            <td>3–6 g (launch)</td>
+            <td>~0.0001 g</td>
+            <td>0.01–0.1 g</td>
+            <td class="hi">0 g (geometry moves)</td>
+          </tr>
+          <tr>
+            <td><span class="en">Engineering status</span><span class="zh">工程状态</span></td>
+            <td>Mature (1942)</td>
+            <td>Operational (1998)</td>
+            <td>Lab demos only</td>
+            <td class="hi">Theoretical only (1994)</td>
+          </tr>
+          <tr>
+            <td><span class="en">Physics status</span><span class="zh">物理学状态</span></td>
+            <td>Standard</td>
+            <td>Standard</td>
+            <td>Standard</td>
+            <td class="hi">Requires unverified physics</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · RESEARCH -->
+<section class="chap reveal" id="research">
+  <div class="container narrow">
+    <div class="chap-num">07 · RESEARCH STATUS</div>
+    <h2><span class="en">Where is this actually being studied?</span><span class="zh">究竟有哪些地方在认真研究这个？</span></h2>
+    <p>
+      <span class="en">Active research is small but exists. Most of it falls under "general-relativity exotic-spacetime studies" rather than dedicated warp-drive labs — the latter have a tendency to attract bad publicity. The serious work is theoretical: looking for less-impossible negative-energy distributions, tighter quantum bounds, or alternative metrics.</span>
+      <span class="zh">活跃研究规模有限但确实存在。多数归于「广义相对论奇异时空研究」而非专门的翘曲驱动实验室——后者容易招致负面舆论。严肃工作多为理论性：寻找较不那么不可能的负能量分布、更紧的量子限界，或替代度规。</span>
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <span class="badge"><span class="en">Lab</span><span class="zh">实验室</span></span>
+        <h4>Limitless Space Institute (USA)</h4>
+        <p><span class="en">Houston-based. Funded Sonny White's continued exotic-spacetime work after NASA Eagleworks shutdown. Annual Interstellar Research Group symposium.</span><span class="zh">总部休斯顿。NASA Eagleworks 关闭后继续资助 Sonny White 的奇异时空研究。每年举办星际研究小组研讨会。</span></p>
+      </div>
+      <div class="card">
+        <span class="badge"><span class="en">Lab</span><span class="zh">实验室</span></span>
+        <h4>Applied Physics (USA, 2021–)</h4>
+        <p><span class="en">Bobrick + Martire's 2021 paper proposed sub-luminal warp solutions using only positive energy. Triggered serious physics-community engagement.</span><span class="zh">Bobrick + Martire 2021 年论文提出仅用正能量的亚光速翘曲解。引发物理学界严肃讨论。</span></p>
+      </div>
+      <div class="card">
+        <span class="badge"><span class="en">Lab</span><span class="zh">实验室</span></span>
+        <h4>DARPA / AFRL (USA)</h4>
+        <p><span class="en">Periodic studies on "advanced propulsion" — most published as DTIC tech reports. Often phrased as "metric engineering" rather than "warp drive" to avoid press distortion.</span><span class="zh">不定期发布「先进推进」研究——多以 DTIC 技术报告形式公开。常以「度规工程」措辞代替「翘曲驱动」以避免媒体扭曲。</span></p>
+      </div>
+      <div class="card">
+        <span class="badge"><span class="en">Lab</span><span class="zh">实验室</span></span>
+        <h4>Tsinghua / CAS Beijing</h4>
+        <p><span class="en">General relativity + cosmology groups; some indirect exotic-metric publications. No public dedicated warp-drive program.</span><span class="zh">广义相对论与宇宙学小组；存在间接奇异度规相关发表。无公开的专门翘曲推进计划。</span></p>
+      </div>
+      <div class="card">
+        <span class="badge"><span class="en">Lab</span><span class="zh">实验室</span></span>
+        <h4>Imperial College London</h4>
+        <p><span class="en">Quantum field theory groups studying Casimir effect at scale; tighter Ford-Roman bounds. Closer to "what's actually possible" than to engine design.</span><span class="zh">量子场论组研究宏观尺度卡西米尔效应；更紧的 Ford-Roman 限界。更接近「真正可能」而非「发动机设计」。</span></p>
+      </div>
+      <div class="card">
+        <span class="badge"><span class="en">Lab</span><span class="zh">实验室</span></span>
+        <h4>UAE Advanced Tech Council</h4>
+        <p><span class="en">Long-horizon-research arm has funded exploratory studies on exotic propulsion as part of a 100-year roadmap to interstellar capability.</span><span class="zh">长远研究部门已资助奇异推进的探索性研究，作为面向恒星际能力的「百年路线图」的一部分。</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · RISKS -->
+<section class="chap reveal" id="risks">
+  <div class="container narrow">
+    <div class="chap-num">08 · RISKS &amp; ETHICS</div>
+    <h2><span class="en">If you flip the switch, what could go wrong?</span><span class="zh">如果按下开关，会出什么问题？</span></h2>
+
+    <div class="grid">
+      <div class="card warn">
+        <span class="badge"><span class="en">Risk · Spacetime</span><span class="zh">风险 · 时空</span></span>
+        <h4><span class="en">Bubble Instability</span><span class="zh">翘曲泡失稳</span></h4>
+        <p><span class="en">Theoretical work suggests warp bubbles may be classically unstable — small perturbations grow exponentially. Quantum effects (Hawking-style radiation in the wall) may be even worse.</span><span class="zh">理论工作表明翘曲泡可能经典不稳定——小扰动会指数增长。量子效应（壁内类霍金辐射）可能更糟。</span></p>
+      </div>
+      <div class="card warn">
+        <span class="badge"><span class="en">Risk · Causality</span><span class="zh">风险 · 因果律</span></span>
+        <h4><span class="en">Closed Timelike Curves</span><span class="zh">封闭类时曲线</span></h4>
+        <p><span class="en">The most fundamental objection. If Hawking's chronology-protection conjecture fails, two cooperating warp ships can construct a time machine — and the implications cascade.</span><span class="zh">最根本反对意见。若霍金的时序保护猜想失效，两艘协作的翘曲飞船可构造时间机器——后果连锁。</span></p>
+      </div>
+      <div class="card warn">
+        <span class="badge"><span class="en">Risk · Safety</span><span class="zh">风险 · 安全</span></span>
+        <h4><span class="en">Particle Accretion</span><span class="zh">粒子吸积</span></h4>
+        <p><span class="en">McMonigal et al. (2012) showed dust and photons accumulate on the bubble's leading face during transit, then release as a relativistic burst on arrival — vaporizing the destination.</span><span class="zh">McMonigal 等（2012）表明：航行中尘埃与光子在翘曲泡前面累积，抵达时释放为相对论性爆发——汽化目标星系。</span></p>
+      </div>
+      <div class="card energy">
+        <span class="badge"><span class="en">Risk · Energy</span><span class="zh">风险 · 能源</span></span>
+        <h4><span class="en">Energy Concentration</span><span class="zh">能量集中</span></h4>
+        <p><span class="en">Even Van Den Broeck-optimized bubbles concentrate enormous energy in a thin shell. Failure modes resemble "small black hole creation" rather than "engine failure."</span><span class="zh">即便范登布鲁克优化后的翘曲泡也将巨大能量集中于薄壳。失效模式更像「微型黑洞生成」而非「引擎失灵」。</span></p>
+      </div>
+      <div class="card">
+        <span class="badge"><span class="en">Ethics · Civilization</span><span class="zh">伦理 · 文明</span></span>
+        <h4><span class="en">First-Contact Asymmetry</span><span class="zh">首次接触不对称</span></h4>
+        <p><span class="en">Whoever achieves curvature drive first achieves a permanent military and economic asymmetry over Earth-bound civilizations. Treaty frameworks for outer space were never written for this regime.</span><span class="zh">最先掌握曲率驱动者，将获得对地球文明的永久军事与经济不对称。外空条约框架从未为此情境而写。</span></p>
+      </div>
+      <div class="card">
+        <span class="badge"><span class="en">Ethics · Knowledge</span><span class="zh">伦理 · 知识</span></span>
+        <h4><span class="en">Speciation Risk</span><span class="zh">物种分化风险</span></h4>
+        <p><span class="en">A faster-than-light civilization can outpace its own moral and political development. Settlements unreachable in real-time become independent of the home planet's institutions in ways unprecedented in history.</span><span class="zh">超光速文明的发展速度可能超过其自身道德与政治成熟度。无法实时联系的定居点将以人类史上前所未见的方式独立于母星制度。</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · TIMELINE -->
+<section class="chap reveal" id="timeline">
+  <div class="container narrow">
+    <div class="chap-num">09 · TIMELINE OF THEORETICAL DEVELOPMENT</div>
+    <h2><span class="en">A century of geometry</span><span class="zh">一个世纪的几何学</span></h2>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">1915</div>
+        <div class="tl-content">
+          <h5><span class="en">Einstein's Field Equations</span><span class="zh">爱因斯坦场方程</span></h5>
+          <p><span class="en">General Relativity published. Mass-energy curves spacetime; matter follows geodesics. The mathematical foundation for everything that follows.</span><span class="zh">广义相对论发表。质能弯曲时空；物质沿测地线运动。后续一切的数学基础。</span></p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1916</div>
+        <div class="tl-content">
+          <h5><span class="en">Schwarzschild Solution</span><span class="zh">史瓦西解</span></h5>
+          <p><span class="en">First exact solution to Einstein's equations: a non-rotating black hole. Established that GR admits geometries far stranger than flat space.</span><span class="zh">爱因斯坦方程的首个精确解：不旋转黑洞。确立 GR 容许远比平直空间奇异的几何。</span></p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1935</div>
+        <div class="tl-content">
+          <h5><span class="en">Einstein-Rosen Bridges</span><span class="zh">爱因斯坦-罗森桥</span></h5>
+          <p><span class="en">Theoretical "wormholes" linking distant regions. Originally proposed for elementary particles; later inspiration for FTL geometries.</span><span class="zh">连接遥远区域的理论「虫洞」。最初为粒子模型提出；后为 FTL 几何提供灵感。</span></p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1957</div>
+        <div class="tl-content">
+          <h5><span class="en">Casimir Effect Confirmed</span><span class="zh">卡西米尔效应实验确认</span></h5>
+          <p><span class="en">First measurement of negative energy density between parallel plates. The first experimental confirmation that quantum vacuum can exhibit "less than nothing."</span><span class="zh">平行板间负能量密度首次实测。量子真空可呈现「比无更少」的首次实验确认。</span></p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1988</div>
+        <div class="tl-content">
+          <h5><span class="en">Morris-Thorne Wormholes</span><span class="zh">莫里斯-索恩虫洞</span></h5>
+          <p><span class="en">Kip Thorne's group derives traversable wormhole metrics for Carl Sagan's <em>Contact</em>. Establishes what exotic-matter requirements such geometries imply.</span><span class="zh">基普·索恩团队为卡尔·萨根《接触》推导可穿越虫洞度规。明确此类几何对奇异物质的需求。</span></p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1994</div>
+        <div class="tl-content">
+          <h5><span class="en">Alcubierre Metric</span><span class="zh">阿库别瑞度规</span></h5>
+          <p><span class="en">Miguel Alcubierre publishes "The warp drive: hyper-fast travel within general relativity." First explicit FTL solution using ordinary mathematics — at the cost of negative energy.</span><span class="zh">米格尔·阿库别瑞发表《翘曲驱动：广义相对论框架内的超快速航行》。首个使用普通数学的显式 FTL 解——代价是负能量。</span></p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1996</div>
+        <div class="tl-content">
+          <h5><span class="en">Ford-Roman Quantum Inequalities</span><span class="zh">Ford-Roman 量子不等式</span></h5>
+          <p><span class="en">Tighter bounds on how much negative energy quantum field theory permits, where, and for how long. Made warp drives much harder.</span><span class="zh">量子场论允许多少负能量、何处、维持多久——更紧的限界。让翘曲驱动困难许多。</span></p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1999</div>
+        <div class="tl-content">
+          <h5><span class="en">Van Den Broeck Optimization</span><span class="zh">范登布鲁克优化</span></h5>
+          <p><span class="en">Topology trick brings energy requirements down by 30 orders of magnitude. From "Milky Way masses" to "small planet."</span><span class="zh">拓扑技巧将能量需求降低 30 个数量级。从「数个银河系质量」降至「小行星」。</span></p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2011</div>
+        <div class="tl-content">
+          <h5><span class="en">NASA Eagleworks</span><span class="zh">NASA Eagleworks</span></h5>
+          <p><span class="en">Harold "Sonny" White at JSC publishes thin-shell warp geometry. Negative-energy budget reduced to ~kg scale. Tabletop interferometer experiment attempted.</span><span class="zh">JSC 的 Harold「Sonny」White 发表薄壳翘曲几何。负能量预算降至约公斤级。台面干涉仪实验尝试。</span></p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2021</div>
+        <div class="tl-content">
+          <h5><span class="en">Bobrick-Martire Sub-Luminal Warps</span><span class="zh">Bobrick-Martire 亚光速翘曲</span></h5>
+          <p><span class="en">First credible warp solutions using only <em>positive</em> energy — but limited to slower-than-light. Reframed the field: maybe FTL is the wrong target; maybe efficient sub-c warps are achievable.</span><span class="zh">首批仅用<em>正</em>能量的可信翘曲解——但限于亚光速。重塑了领域：FTL 也许不是正确目标；高效亚光速翘曲也许可达。</span></p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2024–25</div>
+        <div class="tl-content">
+          <h5><span class="en">Soliton Warp Solutions</span><span class="zh">孤立子翘曲解</span></h5>
+          <p><span class="en">Lentz and others propose plasma-based "warp solitons" — speculative but using only conventional matter. Heavily debated; likely incomplete but moves the conversation.</span><span class="zh">Lentz 等人提出基于等离子体的「翘曲孤立子」——推测性但仅用常规物质。广受争议；可能不完整，但推动了讨论。</span></p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2026</div>
+        <div class="tl-content">
+          <h5><span class="en">Where We Are Now</span><span class="zh">当下所处</span></h5>
+          <p><span class="en">No working device exists. No working device is near. But the theoretical landscape has shifted from "absolutely forbidden" to "forbidden by classical energy conditions, with active loopholes being explored." This page is a snapshot from there.</span><span class="zh">无可工作装置存在。无可工作装置接近。但理论景观已从「绝对禁止」转为「被经典能量条件禁止，但漏洞正被积极探索」。本页是此处的快照。</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · FAQ -->
+<section class="chap reveal" id="faq">
+  <div class="container narrow">
+    <div class="chap-num">10 · FAQ</div>
+    <h2><span class="en">Honest answers to fair questions</span><span class="zh">对合理问题的诚实回答</span></h2>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span class="en">Is a curvature engine actually possible?</span><span class="zh">曲率引擎真的可行吗？</span></summary>
+      <div class="faq-a"><span class="en"><strong>Probably not as originally conceived</strong> — the negative-energy requirement appears to violate quantum field theory's known bounds. <strong>Possibly</strong> in some weakened, sub-luminal form (Bobrick-Martire 2021) using only positive energy. <strong>Almost certainly not</strong> in the science-fiction sense of "engage the warp drive" by next century. The honest scientific position is: open question, mostly tilted toward "no."</span><span class="zh"><strong>按原始构想很可能不行</strong>——负能量需求似乎违反量子场论已知限界。<strong>或许</strong>以某种较弱、亚光速形式（Bobrick-Martire 2021）仅用正能量可达。<strong>几乎肯定不行</strong>——下世纪「启动翘曲驱动」的科幻意义上。诚实的科学立场是：开放问题，主要倾向「否」。</span></div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span class="en">Doesn't this violate the speed of light?</span><span class="zh">这难道不违反光速极限吗？</span></summary>
+      <div class="faq-a"><span class="en">No — and that's the cleverest feature of the Alcubierre metric. Inside the warp bubble, light moves at <em>c</em> as always. The bubble itself isn't a light-speed-bound object; it's a region of geometry. From outside, distances change underneath it. Special Relativity's speed limit applies to <em>signals</em> through space, not to <em>space itself</em>.</span><span class="zh">不——这正是阿库别瑞度规最巧妙之处。翘曲泡内部，光仍以 <em>c</em> 运动。翘曲泡本身不是受光速约束的物体；它是几何的一个区域。从外部看，距离在其下方改变。狭义相对论的速度限制适用于穿过空间的<em>信号</em>，而非<em>空间本身</em>。</span></div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span class="en">What is "negative energy" and why is it required?</span><span class="zh">什么是「负能量」？为何需要它？</span></summary>
+      <div class="faq-a"><span class="en">In classical physics, energy density is always ≥ 0. Quantum field theory permits brief, small regions where the local energy density of the vacuum is <em>less than</em> the cosmological average — formally negative. The Casimir effect demonstrates this with metal plates. The Alcubierre metric's stress-energy tensor demands such negative density on the leading edge of the bubble (to contract space) — and we don't know how to produce that in macroscopic, sustained, geometrically-shaped form.</span><span class="zh">经典物理中，能量密度总 ≥ 0。量子场论允许短暂、小区域内真空局部能量密度<em>低于</em>宇宙学平均——形式上为负。卡西米尔效应用金属板演示了此效应。阿库别瑞度规的能动张量要求翘曲泡前缘有这种负密度（以收缩空间）——而我们不知如何以宏观、持续、具几何形状的形式制造它。</span></div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span class="en">If it worked, could it be used as a time machine?</span><span class="zh">若它可行，能否作为时间机器？</span></summary>
+      <div class="faq-a"><span class="en">Mathematically, yes. Two warp ships moving in opposite directions can be configured so that a signal arrives before it was sent — a closed timelike curve. This is the strongest reason many physicists believe the universe must forbid macroscopic FTL: the alternative is grandfather paradoxes. Hawking's "chronology protection conjecture" guesses there's a deeper principle (probably quantum gravity) that prevents CTCs from forming.</span><span class="zh">数学上可以。两艘相对运动的翘曲飞船可配置为使信号在发出前抵达——封闭类时曲线。这是许多物理学家认为宇宙必须禁止宏观 FTL 的最强理由：替代方案是祖父悖论。霍金的「时序保护猜想」推测存在更深的原理（可能是量子引力）阻止 CTC 形成。</span></div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span class="en">Has anyone actually built one?</span><span class="zh">有人真的造出过吗？</span></summary>
+      <div class="faq-a"><span class="en">No. The closest experimental work was NASA Eagleworks' attempted detection of micro-warp distortions in a tabletop interferometer (2011–2018, results inconclusive and largely retracted). All other "warp drive announcements" you see in popular media should be treated as either misinterpretation, marketing, or fraud.</span><span class="zh">没有。最接近的实验工作是 NASA Eagleworks 在台面干涉仪中尝试探测微观翘曲畸变（2011-2018，结果不确定且大部分已撤回）。所有你在流行媒体看到的「翘曲驱动公告」应视为误解、营销或欺诈。</span></div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span class="en">What would change if it worked?</span><span class="zh">若它可行，什么会改变？</span></summary>
+      <div class="faq-a"><span class="en">Almost everything. Civilization stops being single-star. The Fermi paradox sharpens dramatically (if FTL is possible, why don't we see anyone using it?). Energy economics, military doctrine, and international law all reorganize around a fundamentally new capability. The most likely answer to "what changes?" remains, however: <em>nothing, because it doesn't work.</em></span><span class="zh">几乎一切。文明不再单恒星。费米悖论急剧锐化（若 FTL 可行，为何看不到任何人使用？）。能源经济、军事原则、国际法皆围绕这项根本性新能力重组。然而对「什么会改变？」的最可能答案仍是：<em>无，因为它不可行。</em></span></div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q"><span class="en">Why does this site exist if the technology is probably impossible?</span><span class="zh">若该技术大概率不可行，本站为何存在？</span></summary>
+      <div class="faq-a"><span class="en">Two reasons. First: the math is real and the physics is well-defined; teaching it bilingually is just good science communication. Second: most genuinely impossible-seeming things in physics history have been impossible until they suddenly weren't. Knowing exactly <em>why</em> something is forbidden is a precondition to knowing <em>where</em> the loophole might be. This is a snapshot of where the loopholes currently are — explored honestly, not sold mystically.</span><span class="zh">两个原因。第一：数学是真实的，物理是明确定义的；双语教学只是好的科学传播。第二：物理学史上多数看似真正不可能之事，都曾「不可能直到忽然不再不可能」。准确知道某事<em>为何</em>被禁止，是知道<em>漏洞何处</em>的前提。本页是当前漏洞的快照——被诚实探究，而非被神秘地兜售。</span></div>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p style="font-family:'Source Serif 4',serif;font-size:14px;color:var(--fg-2);line-height:1.6;max-width:65ch;">
+      <span class="en">An independent, bilingual primer on curvature-based propulsion physics. Speculative theory presented as theory. Compiled from open scientific literature; not affiliated with NASA, ESA, CNSA, or any agency mentioned. <em>If you build a working warp drive, please cite responsibly.</em></span>
+      <span class="zh">关于曲率推进物理的独立双语入门读物。推测性理论以理论方式呈现。整理自公开科学文献；与 NASA、ESA、CNSA 或文中提及的任何机构均无隶属关系。<em>如果你造出可工作的翘曲驱动，请负责任地引用。</em></span>
+    </p>
+    <div class="foot-bottom">
+      <span><span class="en">Part of the</span><span class="zh">收录于</span> <a href="https://psyverse.fun">Psyverse</a> <span class="en">portfolio</span><span class="zh">作品集</span></span>
+      <span class="en">Compiled April 2026</span><span class="zh">编纂于 2026 年 4 月</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://analytics-dashboard-two-blue.vercel.app/tracker.js" defer></script>
+<script>
+// Starfield background
+(function () {
+  const c = document.getElementById('starfield');
+  const ctx = c.getContext('2d');
+  let stars = [];
+  function resize() {
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    stars = Array.from({length: 120}, () => ({
+      x: Math.random() * c.width, y: Math.random() * c.height,
+      r: Math.random() * 1.2 + 0.2, tw: Math.random() * Math.PI * 2
+    }));
+  }
+  resize(); window.addEventListener('resize', resize);
+  function draw() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    for (const s of stars) {
+      s.tw += 0.02;
+      const a = 0.3 + 0.5 * (Math.sin(s.tw) * 0.5 + 0.5);
+      ctx.fillStyle = `rgba(226, 232, 240, ${a})`;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// Hero warp-bubble background
+(function () {
+  const c = document.getElementById('warp-bubble-bg');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  c.width = 600; c.height = 600;
+  let t = 0;
+  function draw() {
+    ctx.clearRect(0, 0, 600, 600);
+    const cx = 300, cy = 300;
+    for (let r = 30; r <= 280; r += 14) {
+      const phase = (t + r * 0.02) % (Math.PI * 2);
+      const wob = Math.sin(phase) * 4;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r + wob, 0, Math.PI * 2);
+      const alpha = 0.6 - r / 700;
+      const hue = 180 + r * 0.4;
+      ctx.strokeStyle = `hsla(${hue}, 70%, 60%, ${alpha})`;
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+    }
+    // Inner core
+    const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, 40);
+    grad.addColorStop(0, 'rgba(34,211,238,0.35)');
+    grad.addColorStop(1, 'rgba(34,211,238,0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 600, 600);
+    t += 0.015;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// Interactive simulator
+(function () {
+  const c = document.getElementById('sim-canvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  function resize() {
+    const r = c.getBoundingClientRect();
+    c.width = r.width * dpr;
+    c.height = r.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize(); window.addEventListener('resize', resize);
+
+  let v = 2.0, e = 1.5, sharp = 8.0;
+  let bubblePos = 0;
+
+  const vSlider = document.getElementById('v-slider');
+  const eSlider = document.getElementById('e-slider');
+  const sSlider = document.getElementById('s-slider');
+  const vVal = document.getElementById('v-val');
+  const eVal = document.getElementById('e-val');
+  const sVal = document.getElementById('s-val');
+
+  vSlider.oninput = () => { v = parseFloat(vSlider.value); vVal.textContent = v.toFixed(1); };
+  eSlider.oninput = () => { e = parseFloat(eSlider.value); eVal.textContent = e.toFixed(1); };
+  sSlider.oninput = () => { sharp = parseFloat(sSlider.value); sVal.textContent = sharp.toFixed(1); };
+
+  // Compute "warp shape function" — Alcubierre top-hat
+  function f(d) {
+    return 0.5 * (Math.tanh(sharp * (d + 0.5)) - Math.tanh(sharp * (d - 0.5)));
+  }
+
+  function draw() {
+    const w = c.getBoundingClientRect().width;
+    const h = c.getBoundingClientRect().height;
+    ctx.clearRect(0, 0, w, h);
+
+    bubblePos += v * 0.5;
+    if (bubblePos > w + 100) bubblePos = -100;
+
+    const cx = bubblePos, cy = h / 2;
+    const radius = 60;
+
+    // Draw warped grid
+    const gridSpacing = 30;
+    ctx.lineWidth = 0.6;
+    for (let x = 0; x <= w + gridSpacing; x += gridSpacing) {
+      ctx.beginPath();
+      for (let y = 0; y <= h; y += 4) {
+        const dx = (x - cx) / radius;
+        const dy = (y - cy) / radius;
+        const d = Math.sqrt(dx * dx + dy * dy);
+        // Distortion: contract ahead (positive dx), expand behind
+        const distort = e * f(dx / 2) * (1 - Math.min(d, 2) / 2);
+        const offsetX = -distort * radius * 0.6 * Math.sign(dx || 0.001);
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        const fade = 0.18 + 0.22 * Math.max(0, 1 - dist / 4);
+        ctx.strokeStyle = `rgba(34, 211, 238, ${fade})`;
+        if (y === 0) ctx.moveTo(x + offsetX, y);
+        else ctx.lineTo(x + offsetX, y);
+      }
+      ctx.stroke();
+    }
+    for (let y = 0; y <= h + gridSpacing; y += gridSpacing) {
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += 4) {
+        const dx = (x - cx) / radius;
+        const dy = (y - cy) / radius;
+        const d = Math.sqrt(dx*dx + dy*dy);
+        const distort = e * f(dx / 2) * (1 - Math.min(d, 2) / 2);
+        const offsetY = distort * radius * 0.15 * (dy === 0 ? 0 : Math.sign(dy));
+        const offsetX = -distort * radius * 0.6 * Math.sign(dx || 0.001);
+        const fade = 0.18 + 0.22 * Math.max(0, 1 - d / 4);
+        ctx.strokeStyle = `rgba(139, 92, 246, ${fade})`;
+        if (x === 0) ctx.moveTo(x + offsetX, y + offsetY);
+        else ctx.lineTo(x + offsetX, y + offsetY);
+      }
+      ctx.stroke();
+    }
+
+    // Draw bubble itself
+    const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+    grad.addColorStop(0, 'rgba(34,211,238,0.35)');
+    grad.addColorStop(0.7, 'rgba(34,211,238,0.10)');
+    grad.addColorStop(1, 'rgba(34,211,238,0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Bubble outline
+    ctx.strokeStyle = `rgba(34, 211, 238, ${0.6 + 0.3 * Math.min(e, 1)})`;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Inner cabin (flat)
+    ctx.fillStyle = 'rgba(132,204,22,0.7)';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Direction indicator
+    ctx.strokeStyle = 'rgba(251,191,36,0.7)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(cx + radius + 6, cy);
+    ctx.lineTo(cx + radius + 26, cy);
+    ctx.moveTo(cx + radius + 26, cy);
+    ctx.lineTo(cx + radius + 20, cy - 5);
+    ctx.moveTo(cx + radius + 26, cy);
+    ctx.lineTo(cx + radius + 20, cy + 5);
+    ctx.stroke();
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// Reveal sections on scroll
+(function () {
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.08 });
+  els.forEach((el) => io.observe(el));
+})();
+</script>
+</body>
+</html>
